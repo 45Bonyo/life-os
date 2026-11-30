@@ -1,0 +1,33 @@
+
+function render() {
+  let list = document.getElementById("tasks");
+  list.innerHTML = "";
+
+  tasks.forEach((task, i) => {
+    let item = document.createElement("div");
+    item.className = "task";
+
+    let name = document.createElement("span");
+    name.textContent = (task.done ? "✓ " : "") + task.name;
+
+    let button = document.createElement("button");
+    button.textContent = task.done ? "Undo" : "Done";
+    button.onclick = () => toggleTask(i);
+
+    item.append(name, button);
+    list.append(item);
+  });
+
+  let completed = tasks.filter(t => t.done).length;
+
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("remaining").textContent = tasks.length - completed;
+
+  document.getElementById("score").textContent =
+    (tasks.length ? Math.round(completed / tasks.length * 100) : 0) + "%";
+}
+
+render();
+</script>
+</body>
+</html>
